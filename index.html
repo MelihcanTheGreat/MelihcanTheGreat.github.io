@@ -3,19 +3,313 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make It Sticker</title>
+<title>Make It Sticker – GIFs, videos and photos into stickers</title>
+<meta name="description" content="Turn GIFs, videos and photos into stickers for your chats. Share from your gallery, X or TikTok and add the pack to WhatsApp in one tap. Free, no account, no watermark.">
+<link rel="canonical" href="https://melihcanthegreat.github.io/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#120d24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Make It Sticker">
+<meta property="og:description" content="Turn GIFs, videos and photos into stickers for your chats.">
+<meta property="og:url" content="https://melihcanthegreat.github.io/">
+<meta property="og:image" content="https://melihcanthegreat.github.io/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1c1b1f; }
-  a { color: #5b3fd1; }
+  :root {
+    --bg: #120d24;
+    --bg2: #1a1433;
+    --card: #211a3f;
+    --line: #342a5e;
+    --text: #f4f1ff;
+    --muted: #b7aed6;
+    --accent: #7c5cff;
+    --accent2: #5b3fd1;
+    --green: #25d366;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: #b9a6ff; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+  }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--text); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .lang { display: flex; gap: .25rem; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: .2rem; }
+  .lang button {
+    font: inherit; font-size: .85rem; font-weight: 600; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: .25rem .7rem; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent2); color: #fff; }
+
+  .hero {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center;
+    padding: 2.5rem 0 4rem;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -.02em; }
+  .hero h1 span { color: #b9a6ff; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 34rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
+    padding: .85rem 1.4rem; border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(124, 92, 255, .35);
+  }
+  .btn:hover { background: #8d71ff; }
+  .btn svg { width: 22px; height: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+  .chips li { font-size: .85rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; }
+  .hero-shot { justify-self: center; }
+  .hero-shot img {
+    width: min(320px, 80vw); height: auto; display: block;
+    border-radius: 28px; border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 8px rgba(124, 92, 255, .08);
+  }
+
+  section { padding: 3.5rem 0; }
+  section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0 0 .5rem; letter-spacing: -.01em; }
+  section p.sub { color: var(--muted); margin: 0 0 2rem; }
+  .alt { background: var(--bg2); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: s; padding: 0; list-style: none; margin: 0; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; counter-increment: s; }
+  .steps li::before {
+    content: counter(s); display: grid; place-items: center;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: var(--accent2); font-weight: 800; margin-bottom: .8rem;
+  }
+  .steps li p { margin: 0; color: var(--muted); }
+  .steps li strong { display: block; color: var(--text); margin-bottom: .3rem; }
+
+  .shots {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 1rem; margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem;
+  }
+  .shots img {
+    flex: 0 0 auto; width: 220px; height: auto; aspect-ratio: 9 / 16;
+    border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start;
+  }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+  .features li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; }
+  .features li b { display: block; margin-bottom: .2rem; }
+  .features li span { color: var(--muted); font-size: .95rem; }
+
+  .privacy { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.6rem; }
+  .privacy svg { width: 40px; height: 40px; color: var(--green); }
+  .privacy h2 { font-size: 1.4rem; }
+  .privacy p { margin: .4rem 0 0; color: var(--muted); }
+
+  .final { text-align: center; }
+  .final img { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 1rem; }
+  .final .cta { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1rem; }
+  footer p { margin: .3rem 0; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 1rem; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .cta, .chips { justify-content: center; }
+    .steps { grid-template-columns: 1fr; }
+    .privacy { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<h1>Make It Sticker</h1>
-<p>Turn GIFs, videos and photos into stickers for your chats.</p>
-<ul>
-  <li><a href="https://play.google.com/store/apps/details?id=com.melihcanapp.makeitsticker">Get it on Google Play</a></li>
-  <li><a href="https://melihcanthegreat.github.io/makeitsticker-config/privacy/">Privacy policy</a></li>
-  <li>Contact: <a href="mailto:melihcanapp@gmail.com">melihcanapp@gmail.com</a></li>
-</ul>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon-192.png" alt="" width="32" height="32">Make It Sticker</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1 data-i18n-html="heroTitle">GIFs and videos into <span>stickers</span> in seconds</h1>
+        <p class="lead" data-i18n="heroLead">Saw a GIF worth keeping? Share it with Make It Sticker and it becomes a sticker for WhatsApp. From your gallery, X or TikTok.</p>
+        <div class="cta">
+          <a class="btn play-link" href="https://play.google.com/store/apps/details?id=com.melihcanapp.makeitsticker">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l9.3-9.7-9.3-9.7Zm10.4 8.6 2.6-2.7L6.4 1.8l8.6 9.1Zm0 2.2-8.6 9.1 11.2-6.4-2.6-2.7Zm5.3-3.1-2.9-1.7-2.9 3 2.9 3 2.9-1.7c1-.6 1-2 0-2.6Z"/></svg>
+            <span data-i18n="playBtn">Get it on Google Play</span>
+          </a>
+        </div>
+        <ul class="chips">
+          <li data-i18n="chipFree">Free</li>
+          <li data-i18n="chipNoAcc">No account</li>
+          <li data-i18n="chipNoWm">No watermark</li>
+          <li data-i18n="chipLangs">10 languages</li>
+        </ul>
+      </div>
+      <div class="hero-shot">
+        <img class="shot" data-shot="01-one-tap-share" src="img/en/01-one-tap-share.webp" width="540" height="960" alt="Make It Sticker turning a shared post into an animated sticker">
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2 data-i18n="howTitle">How it works</h2>
+    <p class="sub" data-i18n="howSub">Three steps, no extra app to open.</p>
+    <ol class="steps">
+      <li><strong data-i18n="s1t">Share</strong><p data-i18n="s1">Tap Share on a photo, video or GIF in your gallery, or on a post in X or TikTok, and choose Make It Sticker.</p></li>
+      <li><strong data-i18n="s2t">Convert</strong><p data-i18n="s2">Your sticker is made on your phone and added to the pack you choose.</p></li>
+      <li><strong data-i18n="s3t">Add to WhatsApp</strong><p data-i18n="s3">When a pack has 3 stickers, add it to WhatsApp with one tap.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 data-i18n="shotsTitle">Take a look</h2>
+    <p class="sub" data-i18n="shotsSub">Swipe to see more.</p>
+    <div class="shots">
+      <img class="shot" data-shot="01-one-tap-share" src="img/en/01-one-tap-share.webp" width="540" height="960" loading="lazy" alt="">
+      <img class="shot" data-shot="02-trim-and-sound" src="img/en/02-trim-and-sound.webp" width="540" height="960" loading="lazy" alt="">
+      <img class="shot" data-shot="03-sticker-packs" src="img/en/03-sticker-packs.webp" width="540" height="960" loading="lazy" alt="">
+      <img class="shot" data-shot="04-whatsapp-ready" src="img/en/04-whatsapp-ready.webp" width="540" height="960" loading="lazy" alt="">
+      <img class="shot" data-shot="05-private-and-fast" src="img/en/05-private-and-fast.webp" width="540" height="960" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <h2 data-i18n="featTitle">Features</h2>
+    <p class="sub" data-i18n="featSub">Everything you need to keep your favourite moments.</p>
+    <ul class="features">
+      <li><b data-i18n="f1t">Animated and static</b><span data-i18n="f1">Animated stickers from GIFs and videos, static stickers from photos.</span></li>
+      <li><b data-i18n="f2t">Pick the moment</b><span data-i18n="f2">Choose the part of a long video you want, up to 10 seconds.</span></li>
+      <li><b data-i18n="f3t">Fits automatically</b><span data-i18n="f3">Sized for WhatsApp's sticker limits, with transparent edges instead of stretching.</span></li>
+      <li><b data-i18n="f4t">Packs that grow</b><span data-i18n="f4">Rename, preview and delete your sticker packs.</span></li>
+      <li><b data-i18n="f5t">Stickers with sound</b><span data-i18n="f5">Optional sound from your own clips (needs an up-to-date WhatsApp).</span></li>
+      <li><b data-i18n="f6t">WhatsApp and Business</b><span data-i18n="f6">Works with both WhatsApp and WhatsApp Business.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div>
+        <h2 data-i18n="privTitle">Made on your phone</h2>
+        <p data-i18n="priv1">Conversion happens on your phone. Files from your gallery are not uploaded. Media for a shared link is requested from X (and, when needed, FxTwitter) or from TikTok.</p>
+        <p><a href="https://melihcanthegreat.github.io/makeitsticker-config/privacy/" data-i18n="privLink">Read the privacy policy</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="img/icon-192.png" alt="" width="88" height="88">
+    <h2 data-i18n="finalTitle">Make your first sticker</h2>
+    <p class="sub" data-i18n="finalSub">Free on Google Play. The app shows ads.</p>
+    <div class="cta">
+      <a class="btn play-link" href="https://play.google.com/store/apps/details?id=com.melihcanapp.makeitsticker">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l9.3-9.7-9.3-9.7Zm10.4 8.6 2.6-2.7L6.4 1.8l8.6 9.1Zm0 2.2-8.6 9.1 11.2-6.4-2.6-2.7Zm5.3-3.1-2.9-1.7-2.9 3 2.9 3 2.9-1.7c1-.6 1-2 0-2.6Z"/></svg>
+        <span data-i18n="playBtn">Get it on Google Play</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://melihcanthegreat.github.io/makeitsticker-config/privacy/" data-i18n="footPriv">Privacy policy</a>
+      <a href="mailto:melihcanapp@gmail.com" data-i18n="footContact">Contact</a>
+      <a class="play-link" href="https://play.google.com/store/apps/details?id=com.melihcanapp.makeitsticker">Google Play</a>
+    </nav>
+    <p data-i18n="footRights">Please use only content you own or have permission to use.</p>
+    <p data-i18n="footDisclaimer">Make It Sticker is an independent app. It is not affiliated with or endorsed by WhatsApp, Meta, X Corp., TikTok or FxTwitter.</p>
+    <p>© 2026 Make It Sticker · <a href="mailto:melihcanapp@gmail.com">melihcanapp@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TR = {
+    heroTitle: 'GIF ve videoları saniyeler içinde <span>sticker</span> yap',
+    heroLead: "Saklamaya değer bir GIF mi gördün? Make It Sticker ile paylaş, WhatsApp sticker'ı olsun. Galerinden, X'ten ya da TikTok'tan.",
+    playBtn: "Google Play'den indir",
+    chipFree: 'Ücretsiz', chipNoAcc: 'Hesap yok', chipNoWm: 'Filigran yok', chipLangs: '10 dil',
+    howTitle: 'Nasıl çalışır?', howSub: 'Üç adım, başka uygulama açmana gerek yok.',
+    s1t: 'Paylaş', s1: "Galerindeki fotoğraf, video ya da GIF'te veya bir X ya da TikTok gönderisinde Paylaş'a bas, Make It Sticker'ı seç.",
+    s2t: 'Dönüştür', s2: 'Sticker telefonunda hazırlanır ve seçtiğin pakete eklenir.',
+    s3t: "WhatsApp'a ekle", s3: "Pakette 3 sticker olunca tek dokunuşla WhatsApp'a ekle.",
+    shotsTitle: 'Göz at', shotsSub: 'Daha fazlası için kaydır.',
+    featTitle: 'Özellikler', featSub: 'Sevdiğin anları saklamak için gereken her şey.',
+    f1t: 'Animasyonlu ve sabit', f1: 'GIF ve videolardan animasyonlu, fotoğraflardan sabit sticker.',
+    f2t: 'Anı sen seç', f2: 'Uzun videoda istediğin bölümü seç (en fazla 10 saniye).',
+    f3t: 'Otomatik uyum', f3: 'WhatsApp sınırlarına otomatik uyar; görüntü esnetilmez, kenarlar saydam kalır.',
+    f4t: 'Büyüyen paketler', f4: 'Paketlerini yeniden adlandır, önizle, sil.',
+    f5t: 'Sesli sticker', f5: 'İstersen kendi videolarının sesiyle (güncel WhatsApp gerekir).',
+    f6t: 'WhatsApp ve Business', f6: 'WhatsApp ve WhatsApp Business ile çalışır.',
+    privTitle: 'Telefonunda hazırlanır',
+    priv1: "Dönüştürme telefonunda yapılır. Galerindeki dosyalar hiçbir yere yüklenmez. Paylaştığın linkteki medya X'ten (gerekirse FxTwitter'dan) ya da TikTok'tan istenir.",
+    privLink: 'Gizlilik politikasını oku',
+    finalTitle: "İlk sticker'ını yap", finalSub: "Google Play'de ücretsiz. Uygulama reklam gösterir.",
+    footPriv: 'Gizlilik politikası', footContact: 'İletişim',
+    footRights: 'Lütfen yalnızca sana ait ya da kullanma iznin olan içerikleri kullan.',
+    footDisclaimer: 'Make It Sticker bağımsız bir uygulamadır. WhatsApp, Meta, X Corp., TikTok ya da FxTwitter ile bağlantılı değildir ve onlar tarafından desteklenmez.'
+  };
+  var EN = {};
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) { EN[el.dataset.i18nHtml] = el.innerHTML; });
+  var META = {
+    en: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+    tr: { title: 'Make It Sticker – GIF, video ve fotoğraflardan sticker',
+          desc: "GIF, video ve fotoğrafları sohbetlerin için sticker'a dönüştür. Galeriden, X'ten ya da TikTok'tan paylaş, paketi tek dokunuşla WhatsApp'a ekle. Ücretsiz, hesap yok, filigran yok." }
+  };
+
+  function apply(lang) {
+    var dict = lang === 'tr' ? TR : EN;
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].desc;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = dict[el.dataset.i18nHtml]; });
+    document.querySelectorAll('img.shot').forEach(function (img) { img.src = 'img/' + lang + '/' + img.dataset.shot + '.webp'; });
+    document.querySelectorAll('a.play-link').forEach(function (a) {
+      a.href = 'https://play.google.com/store/apps/details?id=com.melihcanapp.makeitsticker&hl=' + lang;
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+  }
+
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var lang = (q === 'tr' || q === 'en') ? q
+    : (saved === 'tr' || saved === 'en') ? saved
+    : ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+  if (lang !== 'en') apply(lang);
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+      apply(b.dataset.lang);
+    });
+  });
+})();
+</script>
 </body>
 </html>
